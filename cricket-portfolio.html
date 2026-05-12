@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cricket Portfolio</title>
+  <meta name="description" content="A red cricket-themed personal portfolio website with images, featured work, achievements, and contact details." />
+  <link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&f[]=zodiak@400,700&display=swap" rel="stylesheet">
+  <style>
+    :root,[data-theme="light"]{
+      --text-xs:clamp(.75rem,.7rem + .25vw,.875rem);--text-sm:clamp(.875rem,.8rem + .35vw,1rem);--text-base:clamp(1rem,.95rem + .25vw,1.125rem);--text-lg:clamp(1.125rem,1rem + .75vw,1.5rem);--text-xl:clamp(1.5rem,1.2rem + 1.25vw,2.25rem);--text-2xl:clamp(2rem,1.2rem + 2.5vw,3.5rem);--text-hero:clamp(3rem,.7rem + 6.5vw,7rem);
+      --space-1:.25rem;--space-2:.5rem;--space-3:.75rem;--space-4:1rem;--space-5:1.25rem;--space-6:1.5rem;--space-8:2rem;--space-10:2.5rem;--space-12:3rem;--space-16:4rem;--space-20:5rem;--space-24:6rem;
+      --color-bg:#4f0f18;--color-surface:#fff5f3;--color-surface-2:#fffaf8;--color-surface-offset:#f6e3de;--color-surface-dynamic:#e9c8c2;--color-border:#e7c3bc;--color-divider:#efd5cf;
+      --color-text:#2f1718;--color-text-muted:#765b58;--color-text-faint:#af8f8d;--color-text-inverse:#fff7f5;--color-primary:#bd2f44;--color-primary-hover:#962133;--color-accent:#e58c52;
+      --radius-sm:.375rem;--radius-md:.625rem;--radius-lg:1rem;--radius-xl:1.5rem;--radius-full:9999px;--shadow-sm:0 2px 4px rgba(44,8,11,.08);--shadow-md:0 16px 40px rgba(44,8,11,.14);--shadow-lg:0 24px 60px rgba(44,8,11,.18);
+      --font-body:'Satoshi','Inter',sans-serif;--font-display:'Zodiak',Georgia,serif;--content-default:1160px;--transition:180ms cubic-bezier(.16,1,.3,1)
+    }
+    [data-theme="dark"]{
+      --color-bg:#17090d;--color-surface:#241216;--color-surface-2:#2c171c;--color-surface-offset:#311b20;--color-surface-dynamic:#41272d;--color-border:#4d2f36;--color-divider:#3d2329;
+      --color-text:#f3dfdb;--color-text-muted:#d1b2ad;--color-text-faint:#8b6968;--color-text-inverse:#16090b;--color-primary:#e45f73;--color-primary-hover:#f08494;--color-accent:#f0a56c;
+      --shadow-sm:0 1px 2px rgba(0,0,0,.18);--shadow-md:0 12px 30px rgba(0,0,0,.28);--shadow-lg:0 20px 50px rgba(0,0,0,.4)
+    }
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0} html{scroll-behavior:smooth;-webkit-font-smoothing:antialiased;text-size-adjust:none;scroll-padding-top:6rem} body{min-height:100dvh;font-family:var(--font-body);font-size:var(--text-base);line-height:1.6;color:var(--color-text);background:linear-gradient(180deg,#5a101c 0%, #420d17 28%, var(--color-bg) 100%)}
+    img,svg{display:block;max-width:100%;height:auto} a{text-decoration:none;color:inherit} button,input,textarea{font:inherit;color:inherit} :focus-visible{outline:2px solid var(--color-primary);outline-offset:3px;border-radius:var(--radius-sm)}
+    @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+    .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}.skip-link{position:absolute;left:var(--space-4);top:-3rem;background:var(--color-primary);color:var(--color-text-inverse);padding:var(--space-3) var(--space-4);border-radius:var(--radius-full);z-index:100}.skip-link:focus{top:var(--space-4)}
+    .container{width:min(calc(100% - 2rem),var(--content-default));margin-inline:auto}.header{position:sticky;top:0;z-index:30;background:color-mix(in oklab,var(--color-bg) 75%, transparent);backdrop-filter:blur(16px);border-bottom:1px solid rgba(255,255,255,.08)}
+    .nav{display:flex;align-items:center;justify-content:space-between;gap:var(--space-4);padding:var(--space-4) 0;color:var(--color-text-inverse)}.brand{display:flex;align-items:center;gap:var(--space-3);font-size:var(--text-sm);font-weight:700;letter-spacing:.06em;text-transform:uppercase}.brand-mark{width:2.25rem;height:2.25rem;padding:.35rem;border-radius:50%;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18)}
+    .nav-links{display:flex;align-items:center;gap:var(--space-4);font-size:var(--text-sm);color:rgba(255,247,245,.8)} .nav-links a:hover{color:#fff}.theme-toggle{width:2.75rem;height:2.75rem;border-radius:50%;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.08);display:grid;place-items:center;color:var(--color-text-inverse)}
+    .hero{padding:clamp(var(--space-12),9vw,var(--space-24)) 0 var(--space-16)} .hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:var(--space-8);align-items:center}
+    .eyebrow{display:inline-flex;align-items:center;gap:var(--space-2);padding:var(--space-2) var(--space-3);margin-bottom:var(--space-5);border-radius:var(--radius-full);background:rgba(255,255,255,.1);color:#ffd7cf;font-size:var(--text-xs);font-weight:700;letter-spacing:.09em;text-transform:uppercase}
+    h1,h2{font-family:var(--font-display);line-height:1.05} h1{font-size:var(--text-hero);max-width:11ch;letter-spacing:-.04em;color:var(--color-text-inverse)} .hero-copy p{max-width:56ch;color:rgba(255,247,245,.8);margin-top:var(--space-5)}
+    .hero-actions{display:flex;flex-wrap:wrap;gap:var(--space-3);margin-top:var(--space-6)} .btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 var(--space-5);border-radius:var(--radius-full);font-size:var(--text-sm);font-weight:700;transition:transform var(--transition),background var(--transition),color var(--transition),border-color var(--transition)} .btn:hover{transform:translateY(-1px)}
+    .btn-primary{background:var(--color-primary);color:var(--color-text-inverse)} .btn-primary:hover{background:var(--color-primary-hover)} .btn-secondary{border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.08);color:var(--color-text-inverse)}
+    .hero-card,.panel,.project-card,.about-card,.contact-card,.gallery-card{background:var(--color-surface);border:1px solid color-mix(in oklab,var(--color-text) 10%, transparent);box-shadow:var(--shadow-sm)} .hero-card{padding:var(--space-4);border-radius:var(--radius-xl);overflow:hidden}
+    .hero-card img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:calc(var(--radius-xl) - var(--space-2))}
+    section{padding:clamp(var(--space-10),7vw,var(--space-20)) 0}.light-section{background:var(--color-surface);border-top-left-radius:2rem;border-top-right-radius:2rem}
+    .section-head{display:flex;justify-content:space-between;gap:var(--space-4);align-items:end;margin-bottom:var(--space-8)} .section-head p{max-width:44ch;color:var(--color-text-muted)} h2{font-size:var(--text-2xl);letter-spacing:-.03em}
+    .project-grid{display:grid;grid-template-columns:repeat(12,1fr);gap:var(--space-4)} .project-card{border-radius:var(--radius-xl);padding:var(--space-5);display:grid;gap:var(--space-4);min-height:320px}.project-card.featured{grid-column:span 7;background:linear-gradient(180deg,color-mix(in oklab,var(--color-primary) 9%, var(--color-surface)),var(--color-surface))}.project-card.tall{grid-column:span 5}.project-card.small{grid-column:span 4}.project-card.medium{grid-column:span 8}
+    .project-card img{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:calc(var(--radius-xl) - var(--space-3));border:1px solid color-mix(in oklab,var(--color-text) 8%, transparent)} .tag-row{display:flex;flex-wrap:wrap;gap:var(--space-2)} .tag{padding:.35rem .7rem;border-radius:var(--radius-full);font-size:var(--text-xs);background:var(--color-surface-offset);color:var(--color-text-muted)}
+    .project-card p,.about-card p,.timeline li,.contact-card p,.panel p,.gallery-card p{color:var(--color-text-muted)} .about-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:var(--space-5)} .about-card,.panel,.contact-card,.gallery-card{padding:var(--space-6);border-radius:var(--radius-xl)}
+    .about-points{display:grid;gap:var(--space-4);margin-top:var(--space-5)} .about-points div{padding-top:var(--space-4);border-top:1px solid var(--color-divider)} .timeline{list-style:none;display:grid;gap:var(--space-4)} .timeline li{display:grid;grid-template-columns:90px 1fr;gap:var(--space-4);padding-bottom:var(--space-4);border-bottom:1px solid var(--color-divider)} .timeline strong{display:block;color:var(--color-text);font-size:var(--text-sm)}
+    .gallery-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--space-4)} .gallery-card img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:calc(var(--radius-xl) - var(--space-3));margin-bottom:var(--space-4)}
+    .services{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--space-4)} .panel h3,.contact-card h3,.about-card h3,.project-card h3,.gallery-card h3{font-size:var(--text-lg);line-height:1.2}
+    .contact{display:grid;grid-template-columns:1fr auto;gap:var(--space-5);align-items:stretch}.contact-links{display:flex;flex-wrap:wrap;gap:var(--space-3);margin-top:var(--space-4)} .contact-link{display:inline-flex;align-items:center;min-height:44px;padding:0 var(--space-4);border-radius:var(--radius-full);background:var(--color-surface-offset);font-size:var(--text-sm)}
+    footer{padding:var(--space-10) 0 var(--space-12);background:var(--color-surface);color:var(--color-text-muted);font-size:var(--text-sm)} .footer-bar{display:flex;justify-content:space-between;gap:var(--space-4);padding-top:var(--space-6);border-top:1px solid var(--color-divider)}
+    .reveal{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}.reveal.is-visible{opacity:1;transform:none}
+    @media (max-width:900px){.hero-grid,.about-grid,.contact{grid-template-columns:1fr}.project-card.featured,.project-card.tall,.project-card.small,.project-card.medium{grid-column:span 12}.services,.gallery-grid{grid-template-columns:1fr}.section-head,.footer-bar{flex-direction:column;align-items:flex-start}}
+    @media (max-width:640px){.nav{align-items:flex-start;flex-wrap:wrap}.nav-links{order:3;width:100%;justify-content:space-between;overflow:auto;padding-bottom:var(--space-2)}h1{max-width:12ch}.timeline li{grid-template-columns:1fr}.hero-card,.about-card,.panel,.contact-card,.project-card,.gallery-card{padding:var(--space-5)}}
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="header">
+    <div class="container nav">
+      <a class="brand" href="#top" aria-label="Go to homepage">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="24" cy="24" r="14" stroke="currentColor" stroke-width="3"/>
+            <path d="M30 14C26 18 24 22 24 34" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+            <path d="M19 30H29" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+          </svg>
+        </span>
+        Cricket Portfolio
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#work">Work</a>
+        <a href="#about">About</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch theme"></button>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero container" id="top">
+      <div class="hero-grid">
+        <div class="hero-copy reveal is-visible">
+          <span class="eyebrow">Cricket themed · red background</span>
+          <h1>Build your portfolio like a match-winning innings.</h1>
+          <p>This version gives your portfolio a red cricket-inspired background, sports visuals, and sections for achievements, memories, creative work, and future goals. It is ideal if you want your site to reflect both personality and your love for cricket.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#work">View highlights</a>
+            <a class="btn btn-secondary" href="#gallery">See pictures</a>
+          </div>
+        </div>
+        <aside class="hero-card reveal" aria-label="Cricket hero image">
+          <img src="https://pplx-res.cloudinary.com/image/upload/pplx_search_images/a12db92ef2072e1f2a4e5230e25e60a6bcc8e503.jpg" alt="Crowded cricket stadium during a match" width="1200" height="613" loading="lazy">
+        </aside>
+      </div>
+    </section>
+
+    <section id="work" class="light-section">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <span class="eyebrow" style="background:color-mix(in oklab,var(--color-primary) 12%, var(--color-surface));color:var(--color-primary)">Featured innings</span>
+            <h2>Use your best work as your batting lineup.</h2>
+          </div>
+          <p>Instead of generic cards, this layout lets you present school achievements, event pages, creative projects, and writing pieces with stronger visual energy.</p>
+        </div>
+        <div class="project-grid">
+          <article class="project-card featured reveal">
+            <img src="https://pplx-res.cloudinary.com/image/upload/pplx_search_images/9b2cbf3aac1520f6d1eb4bf88fdcd73de39c70fa.jpg" alt="Red cricket ball bouncing off a wooden bat on green turf" width="1747" height="980" loading="lazy">
+            <div class="tag-row"><span class="tag">Hero project</span><span class="tag">Cricket mood</span><span class="tag">Storytelling</span></div>
+            <h3>Personal showcase with achievements, memories, and the energy of the game.</h3>
+            <p>Use this main project card for your strongest story, such as a personal magazine, school feature, or portfolio case study with images and milestones.</p>
+          </article>
+          <article class="project-card tall reveal">
+            <img src="https://pplx-res.cloudinary.com/image/upload/pplx_search_images/80f196d4434b8a88bda7e1d17c462d5093c870b5.jpg" alt="Silhouette of a cricket player in batting pose" width="512" height="512" loading="lazy">
+            <div class="tag-row"><span class="tag">Identity</span><span class="tag">Sports theme</span></div>
+            <h3>About-me section with a strong visual personality</h3>
+            <p>Perfect for showing who you are, what you enjoy, and how cricket shapes your interests or discipline.</p>
+          </article>
+          <article class="project-card small reveal">
+            <img src="https://pplx-res.cloudinary.com/image/upload/pplx_search_images/413e39c25332045d0381ea1db9a39c69af4411d2.jpg" alt="Cricket bat, wickets, and a red ball on a green field" width="800" height="450" loading="lazy">
+            <div class="tag-row"><span class="tag">Achievements</span></div>
+            <h3>Awards and milestones</h3>
+            <p>Add certificates, school wins, events, and proud moments here.</p>
+          </article>
+          <article class="project-card medium reveal">
+            <img src="https://pplx-res.cloudinary.com/image/upload/pplx_search_images/a12db92ef2072e1f2a4e5230e25e60a6bcc8e503.jpg" alt="Wide cricket stadium view with crowd in the stands" width="1200" height="613" loading="lazy">
+            <div class="tag-row"><span class="tag">Gallery</span><span class="tag">Moments</span></div>
+            <h3>Memories, match-day mood, and visual rhythm</h3>
+            <p>Use this space for school events, hobbies, celebrations, and photo-based storytelling so the site feels alive.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="container about-grid">
+        <article class="about-card reveal">
+          <span class="eyebrow" style="background:rgba(255,255,255,.1);color:#ffd7cf">Player profile</span>
+          <h2 style="color:var(--color-text-inverse)">A portfolio can be personal and sporty at the same time.</h2>
+          <p style="color:rgba(255,247,245,.82)">This version mixes a bold red stadium atmosphere with softer content cards, so your text stays readable while the page still feels themed. It works well for a student portfolio with hobbies, achievements, school memories, and creative work.</p>
+          <div class="about-points">
+            <div style="border-top-color:rgba(255,255,255,.12)">
+              <h3 style="color:var(--color-text-inverse)">Best details to include</h3>
+              <p style="color:rgba(255,247,245,.76)">Your introduction, school journey, awards, hobbies, favorite cricket moments, and goals for the future.</p>
+            </div>
+            <div style="border-top-color:rgba(255,255,255,.12)">
+              <h3 style="color:var(--color-text-inverse)">Why the theme works</h3>
+              <p style="color:rgba(255,247,245,.76)">Cricket gives the website a clear identity, and the red palette makes it energetic without losing structure.</p>
+            </div>
+          </div>
+        </article>
+        <aside class="about-card reveal" style="background:var(--color-surface)">
+          <span class="eyebrow" style="background:color-mix(in oklab,var(--color-primary) 12%, var(--color-surface));color:var(--color-primary)">Timeline</span>
+          <ul class="timeline">
+            <li><span>Start</span><div><strong>Introduce yourself</strong><p>Add a short note on who you are and what kind of work or activities define you.</p></div></li>
+            <li><span>Middle</span><div><strong>Show achievements</strong><p>Highlight awards, school events, creative pieces, and milestones that matter most.</p></div></li>
+            <li><span>Next</span><div><strong>Set goals</strong><p>Include what you want to learn, create, or achieve next, on and off the field.</p></div></li>
+          </ul>
+        </aside>
+      </div>
+    </section>
+
+    <section id="gallery" class="light-section">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <span class="eyebrow" style="background:color-mix(in oklab,var(--color-primary) 12%, var(--color-surface));color:var(--color-primary)">Pictures</span>
+            <h2>Add visual moments across the page.</h2>
+          </div>
+          <p>Pictures help a themed portfolio feel complete. This section can later be replaced with your own photos, event images, or sports-day memories.</p>
+        </div>
+        <div class="gallery-grid">
+          <article class="gallery-card reveal">
+            <img src="https://pplx-res.cloudinary.com/image/upload/pplx_search_images/a12db92ef2072e1f2a4e5230e25e60a6bcc8e503.jpg" alt="Cricket stadium full of spectators during a match" width="1200" height="613" loading="lazy">
+            <h3>Stadium atmosphere</h3>
+            <p>A good reference image for energy, scale, and excitement.</p>
+          </article>
+          <article class="gallery-card reveal">
+            <img src="https://pplx-res.cloudinary.com/image/upload/pplx_search_images/9b2cbf3aac1520f6d1eb4bf88fdcd73de39c70fa.jpg" alt="Close view of a cricket bat and red ball on green turf" width="1747" height="980" loading="lazy">
+            <h3>Equipment detail</h3>
+            <p>This brings the red cricket theme directly into the design.</p>
+          </article>
+          <article class="gallery-card reveal">
+            <img src="https://pplx-res.cloudinary.com/image/upload/pplx_search_images/80f196d4434b8a88bda7e1d17c462d5093c870b5.jpg" alt="Silhouette image of a cricket player batting" width="512" height="512" loading="lazy">
+            <h3>Player silhouette</h3>
+            <p>Useful as a sporty accent for your identity and profile sections.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="services">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <span class="eyebrow">What changed</span>
+            <h2>Your portfolio now has a clear theme.</h2>
+          </div>
+          <p>The site now combines a red background, cricket images, sports-inspired copy, and a stronger personal identity than the earlier neutral version.</p>
+        </div>
+        <div class="services">
+          <article class="panel reveal"><h3>Red background</h3><p>The top and mid sections use a rich red atmosphere to make the theme obvious from the first screen.</p></article>
+          <article class="panel reveal"><h3>Cricket visuals</h3><p>Pictures of a stadium, cricket ball, bat, and player silhouette add immediate sports context.</p></article>
+          <article class="panel reveal"><h3>Editable structure</h3><p>You can still replace every sample image and paragraph with your own content later.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="light-section">
+      <div class="container contact">
+        <article class="contact-card reveal">
+          <span class="eyebrow" style="background:color-mix(in oklab,var(--color-primary) 12%, var(--color-surface));color:var(--color-primary)">Contact</span>
+          <h2>Keep the last section simple and direct.</h2>
+          <p>Replace these links with your real email and social profiles so teachers, friends, clients, or collaborators can reach you easily.</p>
+          <div class="contact-links">
+            <a class="contact-link" href="mailto:hello@example.com">hello@example.com</a>
+            <a class="contact-link" href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer">Instagram</a>
+            <a class="contact-link" href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+          </div>
+        </article>
+        <aside class="contact-card reveal">
+          <h3>Easy edits to make now</h3>
+          <p>Change the title to your name, replace the sample text with your real story, and swap the stock cricket pictures with your own cricket or school photos whenever you are ready.</p>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-bar">
+      <p>Cricket-themed personal portfolio template.</p>
+      <p>Single-file HTML with red background and images.</p>
+    </div>
+  </footer>
+
+  <script>
+    (function(){
+      const toggle=document.querySelector('[data-theme-toggle]');
+      const root=document.documentElement;
+      let theme=window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';
+      root.setAttribute('data-theme',theme);
+      const icon=(mode)=>mode==='dark'
+        ? '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>'
+        : '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>';
+      toggle.innerHTML=icon(theme);
+      toggle.setAttribute('aria-label','Switch to '+(theme==='dark'?'light':'dark')+' mode');
+      toggle.addEventListener('click',()=>{theme=theme==='dark'?'light':'dark';root.setAttribute('data-theme',theme);toggle.innerHTML=icon(theme);toggle.setAttribute('aria-label','Switch to '+(theme==='dark'?'light':'dark')+' mode');});
+      const observer=new IntersectionObserver((entries)=>{entries.forEach(entry=>{if(entry.isIntersecting) entry.target.classList.add('is-visible');});},{threshold:.12});
+      document.querySelectorAll('.reveal:not(.is-visible)').forEach(el=>observer.observe(el));
+    })();
+  </script>
+</body>
+</html>
